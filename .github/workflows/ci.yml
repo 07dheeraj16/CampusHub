@@ -20,11 +20,9 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "20"
-          cache: "npm"
-          cache-dependency-path: api/package-lock.json
 
       - name: Install API dependencies
-        run: npm ci
+        run: npm install
 
       - name: Run Jest & Supertest tests
         run: npm test
@@ -42,11 +40,9 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "20"
-          cache: "npm"
-          cache-dependency-path: web/package-lock.json
 
       - name: Install web dependencies
-        run: npm ci
+        run: npm install
 
       - name: Build production bundle
         run: npm run build
